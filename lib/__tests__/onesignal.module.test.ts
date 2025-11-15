@@ -5,15 +5,15 @@ import { OneSignalModule, OneSignalService } from '../module';
 import { OPTIONS_TYPE } from '../utils';
 
 describe('OneSignalModule', () => {
-  const { ONESIGNAL_API_KEY, ONESIGNAL_APP_ID, ONESIGNAL_PLAYER_ID } =
+  const { ONESIGNAL_API_KEY, ONESIGNAL_APP_ID, ONESIGNAL_SUBSCRIPTION_ID } =
     process.env;
 
   if (!ONESIGNAL_API_KEY)
     throw new Error('No OneSignal app key defined in `.env`!');
   if (!ONESIGNAL_APP_ID)
     throw new Error('No OneSignal app id defined in `.env`!');
-  if (!ONESIGNAL_PLAYER_ID)
-    throw new Error('No testing player id defined in `.env`!');
+  if (!ONESIGNAL_SUBSCRIPTION_ID)
+    throw new Error('No testing subscription id defined in `.env`!');
 
   const config: typeof OPTIONS_TYPE = {
     appId: ONESIGNAL_APP_ID,
@@ -40,7 +40,7 @@ describe('OneSignalModule', () => {
         contents: {
           en: 'Automated testing of https://www.github.com/mughieams/nestjs-onesignal forRoot',
         },
-        include_player_ids: [ONESIGNAL_PLAYER_ID],
+        include_subscription_ids: [ONESIGNAL_SUBSCRIPTION_ID],
       });
 
       expect(response).toBeDefined();
@@ -71,7 +71,7 @@ describe('OneSignalModule', () => {
         contents: {
           en: 'Automated testing of https://www.github.com/mughieams/nestjs-onesignal forRootAsync with useFactory',
         },
-        include_player_ids: [ONESIGNAL_PLAYER_ID],
+        include_subscription_ids: [ONESIGNAL_SUBSCRIPTION_ID],
       });
 
       expect(response).toBeDefined();

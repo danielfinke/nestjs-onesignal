@@ -1,6 +1,4 @@
-import * as OneSignal from 'onesignal-node';
-
-export type OneSignalClient = OneSignal.Client;
+export { OneSignalClient } from './onesignal-client';
 
 export interface OneSignalModuleOptions {
   appId: string;

@@ -1,10 +1,16 @@
-import { OneSignalClient } from './onesignal.interface';
+import { createConfiguration } from '@onesignal/node-onesignal';
 import { OPTIONS_TYPE } from './onesignal.module-definition';
-
-import * as OneSignal from 'onesignal-node';
+import { OneSignalClient } from './onesignal-client';
 
 export function createOneSignalClient(
   options: typeof OPTIONS_TYPE,
 ): OneSignalClient {
-  return new OneSignal.Client(options.appId, options.apiKey);
+  const configuration = createConfiguration({
+    restApiKey: options.apiKey,
+  });
+
+  return new OneSignalClient({
+    ...configuration,
+    appId: options.appId,
+  });
 }

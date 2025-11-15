@@ -77,13 +77,13 @@ export class AppService {
     ) {}
 
     async sendNotification() {
-        const playerId = this.configService.get(ONESIGNAL_PLAYER_ID);
+        const subscriptionId = this.configService.get(ONESIGNAL_SUBSCRIPTION_ID);
 
         return await this.onesignalService.client.createNotification({
             contents: {
-                en: 'Sent notification to spesific player id',
+                en: 'Sent notification to specific subscription id',
             },
-            include_player_ids: [playerId],
+            include_subscription_ids: [subscriptionId],
         });
     }
 }
